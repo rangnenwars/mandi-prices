@@ -71,7 +71,7 @@ h2{margin:0;font-size:20px;font-weight:800}
 <div id="err" class="err" role="alert"></div>
 <button class="go" type="submit">Continue · पुढे जा</button>
 </form>
-<div style="font-size:14px;font-weight:600;color:#4A5545">No password needed.</div>
+<div style="font-size:14px;font-weight:600;color:#4A5545">No password needed. By continuing you agree that your name and mobile number are saved so we can send you price updates and improve this service. · पुढे गेल्यास तुमचे नाव आणि मोबाईल नंबर जतन केले जातील.</div>
 </main>
 
 <div id="app" class="wrap" hidden>
@@ -110,6 +110,8 @@ var CROPS = [
 var state={crop:'cotton',region:'All'};
 var $=function(i){return document.getElementById(i)};
 var fmt=function(n){return Math.round(n).toLocaleString('en-IN')};
+// Paste your Google Apps Script web app URL here to save registrations (see README). Empty = saved on the phone only.
+var REG_URL='';
 var user=null;
 try{user=JSON.parse(localStorage.getItem('mandi_user')||'null')}catch(e){}
 
@@ -160,6 +162,7 @@ $('f').onsubmit=function(e){
   if(!/^[6-9]\d{9}$/.test(phone)){$('err').textContent='Enter a valid 10-digit mobile number.';return}
   user={name:name,phone:phone};
   try{localStorage.setItem('mandi_user',JSON.stringify(user))}catch(x){}
+  if(REG_URL){try{fetch(REG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,phone:phone,at:new Date().toISOString()})})}catch(x){}}
   show();
 };
 show();
