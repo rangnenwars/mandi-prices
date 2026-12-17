@@ -1,0 +1,25 @@
+fetched_on,report_date,crop,market,district,region,min_inr_qtl,max_inr_qtl,avg_inr_qtl,stale,source
+2026-12-18,2026-12-17,cotton,Katol,Nagpur,Vidarbha,9000,9300,9150,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Savner,Nagpur,Vidarbha,9100,9200,9150,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Umared,Nagpur,Vidarbha,9200,9290,9250,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Sindi (Selu),Wardha,Vidarbha,9100,9525,9300,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Arvi,Wardha,Vidarbha,9200,9350,9300,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Sindi,Wardha,Vidarbha,9250,9325,9280,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Khamgaon,Buldhana,Vidarbha,9100,9350,9225,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Ghatanji,Yavatmal,Vidarbha,9200,9395,9250,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Hingoli,Hingoli,Marathwada,9000,9100,9050,no,commodityonline.com
+2026-12-18,2026-12-17,cotton,Hadgaon (Tamsa),Nanded,Marathwada,8800,9100,9000,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Nagpur,Nagpur,Vidarbha,6711,7351,7191,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Akola,Akola,Vidarbha,6400,7395,7005,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Murtizapur,Akola,Vidarbha,7000,7375,7190,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Sangrampur,Buldhana,Vidarbha,5700,5950,5900,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Deoulgaon Raja,Buldhana,Vidarbha,6101,6101,6101,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Latur,Latur,Marathwada,6500,7500,7400,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Gevrai,Beed,Marathwada,7100,7100,7100,no,commodityonline.com
+2026-12-18,2026-12-14,chana,Pathari,Parbhani,Marathwada,6000,6700,6000,no,commodityonline.com
+2026-12-18,2026-02-25,tur,Malkapur,Buldhana,Vidarbha,6900,8300,7460,yes,commodityonline.com
+2026-12-18,2026-02-25,tur,Khamgaon,Buldhana,Vidarbha,6785,8490,7850,yes,commodityonline.com
+2026-12-18,2026-02-25,tur,Sindi,Wardha,Vidarbha,6001,6755,6600,yes,commodityonline.com
+2026-12-18,2026-02-25,tur,Chandur Bazar,Amravati,Vidarbha,7800,7900,7800,yes,commodityonline.com
+2026-12-18,2026-02-25,tur,Katol,Nagpur,Vidarbha,6715,7215,7025,yes,commodityonline.com
+2026-12-18,2026-02-25,tur,Beed,Beed,Marathwada,7505,7865,7865,yes,commodityonline.com

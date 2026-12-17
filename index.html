@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandi Price Board - Vidarbha and Marathwada</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4EEDD;font-family:'Mukta',system-ui,sans-serif;color:#1E2B1B}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #1E2B1B;outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.hdr{padding:20px 16px 12px;display:flex;flex-direction:column;gap:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+h2{margin:0;font-size:20px;font-weight:800}
+.pill{font-size:13px;font-weight:700;background:#1E2B1B;color:#F4EEDD;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.sub{font-size:15px;color:#4A5545;font-weight:600}
+.note{font-size:13px;color:#7A4A00;font-weight:700}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 16px 12px}
+.scroll::-webkit-scrollbar{display:none}
+.crop{flex:0 0 auto;min-height:56px;padding:6px 16px;border-radius:14px;border:2px solid #1E2B1B;background:#FFFCF3;color:#1E2B1B;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.crop b{font-size:19px;font-weight:800}.crop span{font-size:13px;font-weight:600}
+.crop[aria-pressed=true]{background:#1E2B1B;color:#F4EEDD}
+.reg{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #2F6B3A;background:transparent;color:#1F4D2B;font-size:15px;font-weight:700}
+.reg[aria-pressed=true]{background:#2F6B3A;color:#fff}
+.hero{margin:0 16px;background:#1F4D2B;color:#FFF9EA;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.hero .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px;font-weight:700;color:#CFE6C8}
+.hero .big{display:flex;align-items:baseline;gap:6px}
+.hero .big b{font-size:52px;line-height:1;font-weight:800;letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid div{background:#2B6439;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;font-size:13px;font-weight:600;color:#CFE6C8}
+.grid b{font-size:20px;font-weight:800;color:#FFF9EA}
+.lh{padding:20px 16px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.list{display:flex;flex-direction:column;gap:8px;padding:0 16px 96px}
+.card{background:#FFFCF3;border:2px solid #E3DAC0;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card.best{border-color:#1F4D2B}
+.card .n{font-size:19px;font-weight:800;line-height:1.15}
+.card .d{font-size:13px;font-weight:600;color:#4A5545}
+.badge{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;background:#1F4D2B;color:#FFF9EA;border-radius:999px;padding:2px 10px}
+.card .p{font-size:24px;font-weight:800;line-height:1.1;text-align:right}
+.card .r{font-size:14px;font-weight:700;color:#4A5545;text-align:right}
+.empty{margin:8px 16px 96px;background:#FFFCF3;border:2px dashed #7A4A00;border-radius:18px;padding:20px}
+.empty b{display:block;font-size:20px;font-weight:800}
+.empty span{font-size:16px;font-weight:600;color:#4A5545}
+.form{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:32px 20px}
+.form label{font-size:16px;font-weight:800;display:block;margin-bottom:6px}
+.form input{width:100%;min-height:56px;padding:0 16px;font-size:20px;font-weight:600;border:2px solid #1E2B1B;border-radius:14px;background:#FFFCF3;color:#1E2B1B}
+.phone{display:flex;align-items:center;border:2px solid #1E2B1B;border-radius:14px;background:#FFFCF3;overflow:hidden}
+.phone span{padding:0 12px 0 16px;font-size:20px;font-weight:800}
+.phone input{border:0;min-height:52px;padding:0 16px 0 0;background:transparent;outline:none}
+.go{min-height:60px;border-radius:16px;border:0;background:#1F4D2B;color:#FFF9EA;font-size:20px;font-weight:800;width:100%}
+.err{font-size:16px;font-weight:700;color:#A8321F;min-height:22px}
+.foot{padding:0 16px 24px;font-size:12px;color:#4A5545;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<main id="reg" class="form" hidden>
+<div>
+<div style="font-size:15px;font-weight:800;color:#2F6B3A;letter-spacing:.5px">MARATHWADA · VIDARBHA</div>
+<h1 style="font-size:36px;margin:8px 0">शेतकरी भाव<br>Mandi Price Board</h1>
+<p style="margin:0;font-size:18px;font-weight:600;color:#4A5545;line-height:1.35">Cotton and dal prices from the mandis. Enter your name and mobile number to start.</p>
+</div>
+<form id="f" novalidate>
+<div style="margin-bottom:16px"><label for="nm">Your name · तुमचे नाव</label><input id="nm" type="text" autocomplete="name"></div>
+<div style="margin-bottom:16px"><label for="mb">Mobile number · मोबाईल नंबर</label><div class="phone"><span>+91</span><input id="mb" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div></div>
+<div id="err" class="err" role="alert"></div>
+<button class="go" type="submit">Continue · पुढे जा</button>
+</form>
+<div style="font-size:14px;font-weight:600;color:#4A5545">No password needed.</div>
+</main>
+
+<div id="app" class="wrap" hidden>
+<div class="hdr">
+<div class="row"><h1>आजचे भाव</h1><span class="pill" id="asof"></span></div>
+<div class="sub">Namaste <span id="who"></span> · ₹ per quintal</div>
+<div class="note" id="note"></div>
+</div>
+<div class="scroll" id="crops"></div>
+<div class="scroll" id="regions" style="padding-top:0"></div>
+<div id="empty" class="empty" hidden><b id="etitle"></b><span id="etext"></span></div>
+<div id="body">
+<div class="hero">
+<div class="t"><span id="hname"></span><span id="hcount"></span></div>
+<div class="big"><span style="font-size:20px;font-weight:700">₹</span><b id="avg"></b><span style="font-size:15px;font-weight:600;color:#CFE6C8">/ qtl</span></div>
+<div class="grid"><div>Lowest mandi<b id="minp"></b></div><div>Highest mandi<b id="maxp"></b></div></div>
+</div>
+<div class="lh"><h2>Markets, best price first</h2><span class="sub" style="font-size:13px">Average · range</span></div>
+<div class="list" id="list"></div>
+</div>
+<div class="foot">Source: CommodityOnline. Prices are what mandis reported and may differ from your local mandi.</div>
+</div>
+
+<script>
+// DATA-START (replaced each morning). Row: [market, district, region, min, max, avg]
+var CROPS = [
+ {id:'cotton',mr:'कापूस',en:'Cotton',asOf:'17 Dec',stale:false,rows:[
+  ['Katol','Nagpur','Vidarbha',9000,9300,9150],['Savner','Nagpur','Vidarbha',9100,9200,9150],
+  ['Umared','Nagpur','Vidarbha',9200,9290,9250],['Sindi (Selu)','Wardha','Vidarbha',9100,9525,9300],
+  ['Arvi','Wardha','Vidarbha',9200,9350,9300],['Sindi','Wardha','Vidarbha',9250,9325,9280],
+  ['Khamgaon','Buldhana','Vidarbha',9100,9350,9225],['Ghatanji','Yavatmal','Vidarbha',9200,9395,9250],
+  ['Hingoli','Hingoli','Marathwada',9000,9100,9050],['Hadgaon (Tamsa)','Nanded','Marathwada',8800,9100,9000]]},
+ {id:'tur',mr:'तूर',en:'Tur',asOf:'25 Feb',stale:true,rows:[
+  ['Malkapur','Buldhana','Vidarbha',6900,8300,7460],['Khamgaon','Buldhana','Vidarbha',6785,8490,7850],
+  ['Sindi','Wardha','Vidarbha',6001,6755,6600],['Chandur Bazar','Amravati','Vidarbha',7800,7900,7800],
+  ['Katol','Nagpur','Vidarbha',6715,7215,7025],['Beed','Beed','Marathwada',7505,7865,7865]]},
+ {id:'chana',mr:'हरभरा',en:'Chana',asOf:'14 Dec',stale:false,rows:[
+  ['Nagpur','Nagpur','Vidarbha',6711,7351,7191],['Akola','Akola','Vidarbha',6400,7395,7005],
+  ['Murtizapur','Akola','Vidarbha',7000,7375,7190],['Sangrampur','Buldhana','Vidarbha',5700,5950,5900],
+  ['Deoulgaon Raja','Buldhana','Vidarbha',6101,6101,6101],['Latur','Latur','Marathwada',6500,7500,7400],
+  ['Gevrai','Beed','Marathwada',7100,7100,7100],['Pathari','Parbhani','Marathwada',6000,6700,6000]]},
+ {id:'moong',mr:'मूग',en:'Moong',asOf:'',stale:false,rows:[]},
+ {id:'urad',mr:'उडीद',en:'Urad',asOf:'',stale:false,rows:[]},
+ {id:'masoor',mr:'मसूर',en:'Masoor',asOf:'',stale:false,rows:[]}
+];
+// DATA-END
+
+var state={crop:'cotton',region:'All'};
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return Math.round(n).toLocaleString('en-IN')};
+var user=null;
+try{user=JSON.parse(localStorage.getItem('mandi_user')||'null')}catch(e){}
+
+function show(){
+  $('reg').hidden=!!user; $('app').hidden=!user;
+  if(user){$('who').textContent=user.name;render()}
+}
+function chip(cls,label,on,fn){
+  var b=document.createElement('button');b.className=cls;b.type='button';
+  b.setAttribute('aria-pressed',on);b.innerHTML=label;b.onclick=fn;return b;
+}
+function render(){
+  var crop=CROPS.filter(function(c){return c.id===state.crop})[0];
+  var cb=$('crops');cb.innerHTML='';
+  CROPS.forEach(function(c){cb.appendChild(chip('crop','<b>'+c.mr+'</b><span>'+c.en+'</span>',c.id===state.crop,function(){state.crop=c.id;render()}))});
+  var rb=$('regions');rb.innerHTML='';
+  ['All','Vidarbha','Marathwada'].forEach(function(r){rb.appendChild(chip('reg',r==='All'?'All mandis':r,r===state.region,function(){state.region=r;render()}))});
+  var list=crop.rows.filter(function(m){return state.region==='All'||m[2]===state.region}).sort(function(a,b){return b[5]-a[5]});
+  $('asof').textContent=crop.rows.length?crop.asOf:'No data';
+  $('note').textContent=!crop.rows.length?'No recent report for this crop':crop.stale?'Last reported '+crop.asOf+', not current':'Reported '+crop.asOf;
+  $('empty').hidden=list.length>0;$('body').hidden=list.length===0;
+  $('etitle').textContent='No recent price for '+crop.mr+' '+crop.en;
+  $('etext').textContent='No current report from '+(state.region==='All'?'Vidarbha or Marathwada':state.region)+' mandis. Try another crop or region.';
+  if(!list.length)return;
+  var avg=list.reduce(function(s,m){return s+m[5]},0)/list.length;
+  var av=list.map(function(m){return m[5]});
+  $('hname').textContent=crop.mr+' '+crop.en+' · average';$('hcount').textContent=list.length+' markets';
+  $('avg').textContent=fmt(avg);$('minp').textContent='₹'+fmt(Math.min.apply(null,av));$('maxp').textContent='₹'+fmt(Math.max.apply(null,av));
+  var L=$('list');L.innerHTML='';
+  list.forEach(function(m,i){
+    var d=document.createElement('div');d.className='card'+(i===0?' best':'');
+    var l=document.createElement('div');
+    var n=document.createElement('div');n.className='n';n.textContent=m[0];
+    var s=document.createElement('div');s.className='d';s.textContent=m[1]+' · '+m[2];
+    l.appendChild(n);l.appendChild(s);
+    if(i===0){var b=document.createElement('span');b.className='badge';b.textContent='BEST PRICE';l.appendChild(b)}
+    var r=document.createElement('div');
+    var p=document.createElement('div');p.className='p';p.textContent='₹'+fmt(m[5]);
+    var g=document.createElement('div');g.className='r';g.textContent=(m[3]>=1000?'₹'+fmt(m[3])+'–':'up to ')+fmt(m[4]);
+    r.appendChild(p);r.appendChild(g);d.appendChild(l);d.appendChild(r);L.appendChild(d);
+  });
+}
+$('mb').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,10)};
+$('f').onsubmit=function(e){
+  e.preventDefault();
+  var name=$('nm').value.trim(),phone=$('mb').value;
+  if(!name){$('err').textContent='Please enter your name.';return}
+  if(!/^[6-9]\d{9}$/.test(phone)){$('err').textContent='Enter a valid 10-digit mobile number.';return}
+  user={name:name,phone:phone};
+  try{localStorage.setItem('mandi_user',JSON.stringify(user))}catch(x){}
+  show();
+};
+show();
+</script>
+</body>
+</html>
