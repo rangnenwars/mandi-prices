@@ -12,20 +12,27 @@ MAR = ['Chh. Sambhajinagar','Jalna','Beed','Latur','Dharashiv','Nanded','Parbhan
 ALIAS = {'aurangabad':'Chh. Sambhajinagar','chhatrapati sambhajinagar':'Chh. Sambhajinagar','chh.sambhajinagar':'Chh. Sambhajinagar','osmanabad':'Dharashiv'}
 REGION = {d: 'Vidarbha' for d in VID}; REGION.update({d: 'Marathwada' for d in MAR})
 DNAMES = {d.lower(): d for d in REGION}; DNAMES.update({k: v for k, v in ALIAS.items()})
-CROPS = [('cotton','कापूस','Cotton'),('tur','तूर','Tur'),('chana','हरभरा','Chana'),('moong','मूग','Moong'),('urad','उडीद','Urad'),('masoor','मसूर','Masoor')]
+CROPS = [('cotton','कापूस','Cotton'),('tur','तूर','Tur'),('turmeric','हळद','Turmeric'),('chana','हरभरा','Chana'),('moong','मूग','Moong'),('urad','उडीद','Urad'),('masoor','मसूर','Masoor')]
 CO = 'https://www.commodityonline.com/mandiprices/'
 MB = 'https://mandibhavindia.in/en/commodity/'
-CO_SLUG = {'cotton':'cotton','tur':'arhar-turred-gram-whole','chana':'bengal-gram-gram-whole','moong':'green-gram-moong-whole','urad':'black-gram-urd-beans-whole','masoor':'lentil-masur-whole'}
-MB_SLUG = {'cotton':'cotton','tur':'arhar-turred-gramwhole','chana':'bengal-gram-gramwhole','moong':'green-gram-moongwhole','urad':'black-gram-urd-beanswhole','masoor':'lentil-masurwhole'}
+CO_SLUG = {'cotton':'cotton','tur':'arhar-turred-gram-whole','chana':'bengal-gram-gram-whole','moong':'green-gram-moong-whole','urad':'black-gram-urd-beans-whole','masoor':'lentil-masur-whole','turmeric':'turmeric'}
+MB_SLUG = {'cotton':'cotton','tur':'arhar-turred-gramwhole','chana':'bengal-gram-gramwhole','moong':'green-gram-moongwhole','urad':'black-gram-urd-beanswhole','masoor':'lentil-masurwhole','turmeric':'turmeric'}
 MONTHS = {m: i+1 for i, m in enumerate(['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'])}
 TODAY = dt.date.today()
 
 def pages(crop):
-    out = [(CO + CO_SLUG[crop] + '/maharashtra', None, 'commodityonline.com'),
-           (MB + MB_SLUG[crop] + '/maharashtra', None, 'mandibhavindia.in')]
+    out = [(CO + CO_SLUG[crop] + '/maharashtra', None, 'commodityonline.com', None),
+           (MB + MB_SLUG[crop] + '/maharashtra', None, 'mandibhavindia.in', None)]
+    if crop == 'turmeric':  # turmeric is grown mostly outside Vidarbha/Marathwada, so any market in these 3 states is welcome
+        out = [(CO + 'turmeric/' + st, None, 'commodityonline.com', name) for st, name in
+               (('maharashtra','Maharashtra'),('telangana','Telangana'),('andhra-pradesh','Andhra Pradesh'))]
+        for st, d in (('maharashtra','hingoli'),('maharashtra','washim'),('maharashtra','nanded'),('maharashtra','parbhani'),
+                      ('maharashtra','sangli'),('telangana','nizamabad'),('andhra-pradesh','guntur')):
+            out.append((CO + 'district/' + st + '/' + d + '/turmeric', None, 'commodityonline.com', st.replace('-', ' ').title()))
+        return out
     for d in VID + MAR:  # district pages show more mandis than the state page
         slug = d.lower().replace('chh. sambhajinagar', 'aurangabad')
-        out.append((CO + 'district/maharashtra/' + slug + '/' + CO_SLUG[crop], d, 'commodityonline.com'))
+        out.append((CO + 'district/maharashtra/' + slug + '/' + CO_SLUG[crop], d, 'commodityonline.com', None))
     return out
 
 class T(HTMLParser):
@@ -68,7 +75,7 @@ def pdate(x):
     if m and m[1].lower() in MONTHS: return dt.date(int(m[3]), MONTHS[m[1].lower()], int(m[2]))
     return None
 
-def parse(html, page_district, lookup):
+def parse(html, page_district, lookup, page_state=None):
     p = T(); p.feed(html); res = []
     for cells in p.rows:
         date = next((d for d in (pdate(c) for c in cells) if d), None)
@@ -91,8 +98,13 @@ def parse(html, page_district, lookup):
             if m and m[2].strip().lower() in DNAMES: market, district = m[1].strip(), DNAMES[m[2].strip().lower()]
         if not market: continue
         if not district: district = lookup.get(market.lower())
-        if not district or district not in REGION: continue
-        res.append((date, market, district, int(price[0]), int(price[1]), int(price[2])))
+        region = REGION.get(district)
+        if not region and page_state:  # open markets: any market of the state counts
+            texts = [c for c in cells if c and num(c) is None and not pdate(c) and c != market]
+            district = texts[0] if texts else page_state
+            region = page_state
+        if not region: continue
+        res.append((date, market, district, region, int(price[0]), int(price[1]), int(price[2])))
     return res
 
 def load_csv():
@@ -105,17 +117,17 @@ def main():
     seen = {(r['report_date'], r['crop'], r['market']) for r in hist}
     new = []
     for crop, _, _ in CROPS:
-        for url, pd_, src in pages(crop):
-            try: rows = parse(get(url), pd_, lookup)
+        for url, pd_, src, pst in pages(crop):
+            try: rows = parse(get(url), pd_, lookup, pst)
             except Exception as e:
                 print('FAIL', url, e); continue
             print(len(rows), 'rows', url)
-            for date, mk, di, lo, hi, av in rows:
+            for date, mk, di, rg, lo, hi, av in rows:
                 k = (date.isoformat(), crop, mk)
                 if k in seen: continue
                 seen.add(k)
                 new.append(dict(fetched_on=TODAY.isoformat(), report_date=date.isoformat(), crop=crop, market=mk, district=di,
-                                region=REGION[di], min_inr_qtl=lo, max_inr_qtl=hi, avg_inr_qtl=av, stale='no', source=src))
+                                region=rg, min_inr_qtl=lo, max_inr_qtl=hi, avg_inr_qtl=av, stale='no', source=src))
     print('new rows:', len(new))
     allrows = hist + new
     if new:
@@ -139,9 +151,8 @@ def main():
             ds = sorted(dt.date.fromisoformat(r['report_date']) for r in keep)
             f = lambda d: str(d.day) + ' ' + d.strftime('%b')
             asof = f(ds[0]) if ds[0] == ds[-1] else (str(ds[0].day) + '-' + f(ds[-1]) if ds[0].month == ds[-1].month else f(ds[0]) + '-' + f(ds[-1]))
-        keep.sort(key=lambda r: (REGION[r['district']] != 'Vidarbha', r['district'], r['market']))
-        js = ','.join("[%s,%s,%s,%s,%s,%s]" % tuple(repr(v) if isinstance(v, str) else str(int(float(v))) for v in
-                      (r['market'], r['district'], r['region'], r['min_inr_qtl'], r['max_inr_qtl'], r['avg_inr_qtl'])) for r in keep)
+        keep.sort(key=lambda r: (r['region'], r['district'], r['market']))
+        js = ','.join('[%r,%r,%r,%d,%d,%d]' % (r['market'], r['district'], r['region'], float(r['min_inr_qtl']), float(r['max_inr_qtl']), float(r['avg_inr_qtl'])) for r in keep)
         blocks.append(" {id:'%s',mr:'%s',en:'%s',asOf:'%s',stale:%s,rows:[%s]}" % (crop, mr, en, asof, 'true' if stale else 'false', js))
     html = open(INDEX, encoding='utf-8').read()
     pat = re.compile(r'(// DATA-START[^\n]*\n)var CROPS = \[.*?\];\n(// DATA-END)', re.S)
