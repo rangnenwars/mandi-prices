@@ -1,0 +1,23 @@
+name: Refresh mandi prices
+on:
+  schedule:
+    - cron: '30 4 * * *'    # 10:00 am India time
+    - cron: '30 9 * * *'    # 3:00 pm India time
+  workflow_dispatch:         # lets you press "Run workflow" by hand
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/update_prices.py
+      - name: Save changes
+        run: |
+          git config user.name "mandi-bot"
+          git config user.email "mandi-bot@users.noreply.github.com"
+          git add -A data index.html
+          git diff --cached --quiet || (git commit -m "Prices refresh $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M')" && git push)
